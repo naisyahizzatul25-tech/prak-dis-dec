@@ -11,23 +11,23 @@
 
 ## 1. Tujuan Praktikum
 
-1. Memahami konsep arsitektur *Microservices* dalam sistem terdistribusi yang memisahkan antarmuka pengguna (*frontend*) dengan layanan penyedia data (*backend*)[cite: 9].
-2. Mampu menyiapkan lingkungan pengembangan Python modern menggunakan *package manager* `uv` dan *virtual environment* (`.venv`) di WSL[cite: 9, 17].
-3. Mampu merancang dan membuat basis data relasional menggunakan SQLite3[cite: 13, 17].
-4. Mampu membangun layanan RESTful API menggunakan pustaka **FastAPI** dan **SQLModel** untuk menghubungkan aplikasi Python dengan SQLite[cite: 9, 17].
-5. Mampu menguji *endpoint* REST API dan memverifikasi respons data JSON menggunakan `curl` maupun web browser[cite: 15, 16, 17].
+1. Memahami konsep arsitektur *Microservices* dalam sistem terdistribusi yang memisahkan antarmuka pengguna (*frontend*) dengan layanan penyedia data (*backend*).
+2. Mampu menyiapkan lingkungan pengembangan Python modern menggunakan *package manager* `uv` dan *virtual environment* (`.venv`) di WSL.
+3. Mampu merancang dan membuat basis data relasional menggunakan SQLite3.
+4. Mampu membangun layanan RESTful API menggunakan pustaka **FastAPI** dan **SQLModel** untuk menghubungkan aplikasi Python dengan SQLite.
+5. Mampu menguji *endpoint* REST API dan memverifikasi respons data JSON menggunakan `curl` maupun web browser.
 
 ---
 
 ## 2. Dasar Teori
 
 ### 2.1 Arsitektur Microservices
-**Microservices** adalah gaya arsitektur pengembangan perangkat lunak di mana sebuah aplikasi besar dipecah menjadi sekumpulan layanan (*services*) kecil yang independen, terfokus pada satu fungsi bisnis tertentu, dan berkomunikasi melalui protokol jaringan ringan seperti HTTP/REST API, GraphQL, atau gRPC[cite: 9].
+**Microservices** adalah gaya arsitektur pengembangan perangkat lunak di mana sebuah aplikasi besar dipecah menjadi sekumpulan layanan (*services*) kecil yang independen, terfokus pada satu fungsi bisnis tertentu, dan berkomunikasi melalui protokol jaringan ringan seperti HTTP/REST API, GraphQL, atau gRPC.
 
 ### 2.2 FastAPI & SQLModel
-- **FastAPI**: *Framework* web modern dan berkinerja tinggi berbasis Python untuk membangun API berdasarkan standar OpenAPI dan JSON Schema dengan validasi tipe data otomatis[cite: 9].
-- **SQLModel**: Pustaka Python yang menggabungkan kemudahan **Pydantic** dan kekuatan **SQLAlchemy** untuk berinteraksi dengan database SQL menggunakan objek Python (ORM) tanpa perlu menulis kueri SQL mentah secara berulang[cite: 9, 11].
-- **SQLite**: Sistem manajemen basis data relasional (*RDBMS*) ringan berbasis berkas (*file-based*) yang tidak memerlukan proses server terpisah[cite: 13].
+- **FastAPI**: *Framework* web modern dan berkinerja tinggi berbasis Python untuk membangun API berdasarkan standar OpenAPI dan JSON Schema dengan validasi tipe data otomatis.
+- **SQLModel**: Pustaka Python yang menggabungkan kemudahan **Pydantic** dan kekuatan **SQLAlchemy** untuk berinteraksi dengan database SQL menggunakan objek Python (ORM) tanpa perlu menulis kueri SQL mentah secara berulang.
+- **SQLite**: Sistem manajemen basis data relasional (*RDBMS*) ringan berbasis berkas (*file-based*) yang tidak memerlukan proses server terpisah.
 
 ---
 
@@ -43,7 +43,7 @@ uv --version
 *Gambar 1: Verifikasi versi uv (0.13.6) pada terminal WSL.*
 
 **Penjelasan Gambar 1:**
-Perintah `uv --version` memastikan bahwa tool `uv` telah terpasang dan siap digunakan untuk mengelola versi Python serta paket dependensi proyek dengan cepat[cite: 9, 17].
+Perintah `uv --version` memastikan bahwa tool `uv` telah terpasang dan siap digunakan untuk mengelola versi Python serta paket dependensi proyek dengan cepat.
 
 Membuat direktori kerja praktikum `~/prak-dis-dec/modul-08` dan memeriksa daftar versi interpreter Python yang tersedia:
 
@@ -56,7 +56,7 @@ uv python list
 *Gambar 2: Pembuatan folder kerja modul-08 dan pengecekan daftar interpreter Python melalui uv python list.*
 
 **Penjelasan Gambar 2:**
-Direktori `~/prak-dis-dec/modul-08` disiapkan sebagai ruang kerja terisolasi, dan `uv python list` mengonfirmasi ketersediaan **CPython 3.14.4** (`/usr/bin/python3.14`) pada sistem[cite: 10, 17].
+Direktori `~/prak-dis-dec/modul-08` disiapkan sebagai ruang kerja terisolasi, dan `uv python list` mengonfirmasi ketersediaan **CPython 3.14.4** (`/usr/bin/python3.14`) pada sistem.
 
 Membuat lingkungan virtual (`.venv`) menggunakan `uv venv` dan mengaktifkannya:
 
@@ -68,7 +68,7 @@ source .venv/bin/activate
 *Gambar 3: Pembuatan lingkungan virtual .venv menggunakan Python 3.14.4 dan aktivasi environment (modul-08).*
 
 **Penjelasan Gambar 3:**
-Perintah `uv venv` membentuk direktori isolasi `.venv` dengan interpreter Python 3.14.4[cite: 10, 17]. Setelah perintah `source .venv/bin/activate` dijalankan, prompt terminal berubah menampilkan awalan `(modul-08)` sebagai tanda lingkungan virtual telah aktif[cite: 17].
+Perintah `uv venv` membentuk direktori isolasi `.venv` dengan interpreter Python 3.14.4[cite: 10, 17]. Setelah perintah `source .venv/bin/activate` dijalankan, prompt terminal berubah menampilkan awalan `(modul-08)` sebagai tanda lingkungan virtual telah aktif.
 
 Menginstal pustaka `fastapi[standard]` dan `sqlmodel` ke dalam *virtual environment*:
 
@@ -79,7 +79,7 @@ uv pip install "fastapi[standard]" sqlmodel
 *Gambar 4: Proses instalasi 61 paket dependensi termasuk fastapi, sqlmodel, sqlalchemy, pydantic, dan uvicorn.*
 
 **Penjelasan Gambar 4:**
-Perintah `uv pip install "fastapi[standard]" sqlmodel` mengunduh dan memasang seluruh paket yang diperlukan untuk menjalankan server web ASGI (`uvicorn`), kerangka kerja API (`fastapi`), dan pustaka ORM (`sqlmodel` serta `sqlalchemy`)[cite: 11, 17].
+Perintah `uv pip install "fastapi[standard]" sqlmodel` mengunduh dan memasang seluruh paket yang diperlukan untuk menjalankan server web ASGI (`uvicorn`), kerangka kerja API (`fastapi`), dan pustaka ORM (`sqlmodel` serta `sqlalchemy`).
 
 Memeriksa ketersediaan utilitas `sqlite3` dan `curl` di terminal WSL:
 
@@ -91,7 +91,7 @@ curl --version
 *Gambar 5: Verifikasi utilitas curl (8.18.0) serta deteksi bahwa paket sqlite3 belum terinstal di sistem.*
 
 **Penjelasan Gambar 5:**
-Hasil pemeriksaan menunjukkan `curl` versi 8.18.0 sudah tersedia, sedangkan `sqlite3` belum terpasang sehingga perlu diinstal terlebih dahulu melalui manajer paket `apt`[cite: 17].
+Hasil pemeriksaan menunjukkan `curl` versi 8.18.0 sudah tersedia, sedangkan `sqlite3` belum terpasang sehingga perlu diinstal terlebih dahulu melalui manajer paket `apt`.
 
 Memperbarui indeks paket dan menginstal `sqlite3` serta `curl`:
 
@@ -102,7 +102,7 @@ sudo apt update && sudo apt install -y sqlite3 curl
 *Gambar 6: Proses pembaruan repositori dan instalasi paket sqlite3 versi 3.46.1 di Ubuntu WSL.*
 
 **Penjelasan Gambar 6:**
-Perintah `sudo apt install -y sqlite3 curl` berhasil menginstal mesin database command-line `sqlite3` agar dapat digunakan untuk membuat berkas basis data lokal[cite: 17].
+Perintah `sudo apt install -y sqlite3 curl` berhasil menginstal mesin database command-line `sqlite3` agar dapat digunakan untuk membuat berkas basis data lokal.
 
 ---
 
@@ -128,7 +128,7 @@ SELECT * FROM sdm;
 *Gambar 8: Output kueri SELECT * FROM sdm yang menampilkan 3 record data karyawan yang berhasil disimpan.*
 
 **Penjelasan Gambar 7 & 8:**
-Tabel `sdm` berhasil dibuat dengan kolom `id` sebagai *primary key*, `npp` bertipe `CHAR(6)`, dan `nama` bertipe `VARCHAR(50)`[cite: 13, 17]. Kueri `SELECT` memverifikasi ketiga baris data telah tersimpan di dalam berkas `departemen-sdm.db`[cite: 13, 17].
+Tabel `sdm` berhasil dibuat dengan kolom `id` sebagai *primary key*, `npp` bertipe `CHAR(6)`, dan `nama` bertipe `VARCHAR(50)` Kueri `SELECT` memverifikasi ketiga baris data telah tersimpan di dalam berkas `departemen-sdm.db`.
 
 Membuat file layanan RESTful API bernama `service.py` menggunakan FastAPI dan SQLModel:
 
@@ -167,7 +167,7 @@ EOF
 *Gambar 9: Penulisan kode layanan FastAPI dan model ORM SQLModel ke dalam berkas service.py.*
 
 **Penjelasan Gambar 9:**
-Skrip `service.py` memetakan tabel `sdm` ke dalam kelas model Python `Sdm`, menghubungkan aplikasi ke `sqlite:///departemen-sdm.db`, serta menyediakan *endpoint* HTTP `GET /sdm/` untuk mengambil seluruh data dalam format JSON[cite: 13, 14, 15, 17].
+Skrip `service.py` memetakan tabel `sdm` ke dalam kelas model Python `Sdm`, menghubungkan aplikasi ke `sqlite:///departemen-sdm.db`, serta menyediakan *endpoint* HTTP `GET /sdm/` untuk mengambil seluruh data dalam format JSON.
 
 Menjalankan server Uvicorn dan menguji *endpoint* `/sdm/` menggunakan `curl`:
 
@@ -179,7 +179,7 @@ curl http://127.0.0.1:8000/sdm/
 *Gambar 10: Respons JSON dari endpoint http://127.0.0.1:8000/sdm/ yang menampilkan seluruh data karyawan.*
 
 **Penjelasan Gambar 10:**
-Permintaan HTTP GET melalui `curl http://127.0.0.1:8000/sdm/` berhasil mengembalikan array JSON berisi tiga data karyawan dari database SQLite[cite: 16, 17].
+Permintaan HTTP GET melalui `curl http://127.0.0.1:8000/sdm/` berhasil mengembalikan array JSON berisi tiga data karyawan dari database SQLite.
 
 ---
 
@@ -204,7 +204,7 @@ EOF
 *Gambar 11: Pembuatan database inventaris.db dan tabel barang dengan kombinasi tipe data INT, CHAR, VARCHAR, BOOLEAN, dan FLOAT.*
 
 **Penjelasan Gambar 11:**
-Skema tabel `barang` dirancang memenuhi seluruh spesifikasi tugas modul: `id` (`INTEGER PRIMARY KEY`), `jumlah_stok` (`INT`), `kode_rak` (`CHAR(5)`), `nama_barang` (`VARCHAR(100)`), `tersedia` (`BOOLEAN`), dan `harga_satuan` (`FLOAT`)[cite: 16, 17].
+Skema tabel `barang` dirancang memenuhi seluruh spesifikasi tugas modul: `id` (`INTEGER PRIMARY KEY`), `jumlah_stok` (`INT`), `kode_rak` (`CHAR(5)`), `nama_barang` (`VARCHAR(100)`), `tersedia` (`BOOLEAN`), dan `harga_satuan` (`FLOAT`).
 
 ---
 
@@ -333,7 +333,7 @@ EOF
 *Gambar 13: Penulisan kode layanan FastAPI tugas_api.py dengan endpoint GET /barang/.*
 
 **Penjelasan Gambar 13:**
-Berkas `tugas_api.py` mendefinisikan rute `@app.get("/barang/")` dengan skema respons `List[Barang]` sehingga seluruh tipe data (`int`, `str`, `bool`, `float`) otomatis diserialisasi menjadi format JSON yang valid[cite: 17].
+Berkas `tugas_api.py` mendefinisikan rute `@app.get("/barang/")` dengan skema respons `List[Barang]` sehingga seluruh tipe data (`int`, `str`, `bool`, `float`) otomatis diserialisasi menjadi format JSON yang valid.
 
 ---
 
@@ -347,12 +347,12 @@ curl http://127.0.0.1:8000/barang/
 *Gambar 14: Output JSON dari curl http://127.0.0.1:8000/barang/ yang menampilkan kelima data inventaris barang.*
 
 **Penjelasan Gambar 14:**
-Perintah `curl http://127.0.0.1:8000/barang/` berhasil mengambil dan menampilkan seluruh 5 item barang (Kabel UTP Cat6, Switch 8 Port, Router Gigabit, Konektor RJ45 Pack, dan Access Point Indoor) lengkap dengan atribut tipe data masing-masing dalam format JSON[cite: 17].
+Perintah `curl http://127.0.0.1:8000/barang/` berhasil mengambil dan menampilkan seluruh 5 item barang (Kabel UTP Cat6, Switch 8 Port, Router Gigabit, Konektor RJ45 Pack, dan Access Point Indoor) lengkap dengan atribut tipe data masing-masing dalam format JSON
 
 ---
 
 ## 4. Kesimpulan
 
-1. **Lingkungan Pengembangan Terisolasi**: Penggunaan `uv` dan `.venv` memudahkan pengelolaan dependensi Python 3.14.4, FastAPI, dan SQLModel tanpa mengganggu konfigurasi sistem utama di WSL[cite: 9, 10, 17].
-2. **Integrasi ORM & Database**: Pustaka **SQLModel** terbukti efektif dalam menjembatani struktur tabel relasional **SQLite** dengan objek Python, baik untuk proses pengisian data (*seeding*) maupun pengambilan data (*querying*)[cite: 9, 17].
-3. **Layanan Microservices REST API**: Layanan *backend* yang dibangun dengan **FastAPI** mampu mengekspos data dari basis data SQLite melalui *endpoint* HTTP (`GET /sdm/` dan `GET /barang/`) dalam format JSON standar yang siap dikonsumsi oleh aplikasi *frontend* maupun layanan terdistribusi lainnya[cite: 9, 16, 17].
+1. **Lingkungan Pengembangan Terisolasi**: Penggunaan `uv` dan `.venv` memudahkan pengelolaan dependensi Python 3.14.4, FastAPI, dan SQLModel tanpa mengganggu konfigurasi sistem utama di WSL.
+2. **Integrasi ORM & Database**: Pustaka **SQLModel** terbukti efektif dalam menjembatani struktur tabel relasional **SQLite** dengan objek Python, baik untuk proses pengisian data (*seeding*) maupun pengambilan data (*querying*).
+3. **Layanan Microservices REST API**: Layanan *backend* yang dibangun dengan **FastAPI** mampu mengekspos data dari basis data SQLite melalui *endpoint* HTTP (`GET /sdm/` dan `GET /barang/`) dalam format JSON standar yang siap dikonsumsi oleh aplikasi *frontend* maupun layanan terdistribusi lainnya.
